@@ -80,6 +80,7 @@ TEMPLATE_TOP = """<!DOCTYPE html>
     footer a{color:var(--accent2);text-decoration:none}
     .agent-card.hidden{display:none}
     .pagination{text-align:center;margin:24px 0}
+    .pagination[hidden]{display:none}
     .pagination button{background:var(--surface);border:1px solid var(--border);color:var(--accent2);padding:12px 32px;border-radius:8px;font-family:inherit;font-size:14px;cursor:pointer;transition:border-color 0.2s}
     .pagination button:hover{border-color:var(--accent)}
     .search-box{margin-bottom:20px}
@@ -155,6 +156,8 @@ TEMPLATE_BOTTOM = """
       const search=document.getElementById('agent-search');
       search.addEventListener('input',()=>{
         const q=search.value.toLowerCase();
+        const pager=section.querySelector('.pagination');
+        if(pager)pager.hidden=Boolean(q);
         if(!q){cards.forEach((c,i)=>{c.classList.toggle('hidden',i>=shown)});return}
         cards.forEach(c=>{
           const name=c.querySelector('.agent-name')?.textContent?.toLowerCase()||'';
