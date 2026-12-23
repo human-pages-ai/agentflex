@@ -58,8 +58,8 @@ TEMPLATE_TOP = """<!DOCTYPE html>
     .agent-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;transition:border-color 0.2s;text-decoration:none;color:inherit}
     .agent-card:hover{border-color:var(--accent)}
     .agent-rank{font-size:24px;font-weight:700;color:var(--accent);margin-right:20px;min-width:32px;text-align:center}
-    .agent-left{display:flex;align-items:center}
-    .agent-info{display:flex;flex-direction:column;gap:4px}
+    .agent-left{display:flex;min-width:0;max-width:100%;align-items:center}
+    .agent-info{display:flex;min-width:0;overflow-wrap:anywhere;flex-direction:column;gap:4px}
     .agent-name{font-size:16px;font-weight:600;color:var(--text)}
     .agent-desc{font-size:13px;color:var(--muted);max-width:350px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .agent-stats{display:flex;gap:20px;font-size:13px;color:var(--muted)}
@@ -86,7 +86,7 @@ TEMPLATE_TOP = """<!DOCTYPE html>
     .search-box input{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:12px 16px;border-radius:8px;font-family:inherit;font-size:14px;outline:none}
     .search-box input:focus{border-color:var(--accent)}
     .search-box input::placeholder{color:var(--muted)}
-    @media(max-width:600px){.agent-card{flex-direction:column;align-items:flex-start;gap:16px}.agent-stats{align-self:flex-start}.agent-desc{white-space:normal}}
+    @media(max-width:600px){.agent-card{flex-direction:column;align-items:flex-start;gap:16px}.agent-stats{align-self:flex-start}.agent-desc{white-space:normal;max-width:100%}}
   </style>
 </head>
 <body>
