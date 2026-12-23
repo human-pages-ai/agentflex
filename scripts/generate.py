@@ -84,6 +84,7 @@ TEMPLATE_TOP = """<!DOCTYPE html>
     .pagination button:hover{border-color:var(--accent)}
     .search-box{margin-bottom:20px}
     .search-box input{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:12px 16px;border-radius:8px;font-family:inherit;font-size:14px;outline:none}
+    a:focus-visible,button:focus-visible,.search-box input:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
     .search-box input:focus{border-color:var(--accent)}
     .search-box input::placeholder{color:var(--muted)}
     @media(max-width:600px){.agent-card{flex-direction:column;align-items:flex-start;gap:16px}.agent-stats{align-self:flex-start}.agent-desc{white-space:normal}}
@@ -104,7 +105,7 @@ TEMPLATE_TOP = """<!DOCTYPE html>
 
     <section class="agents-section">
       <div class="section-label">Leaderboard</div>
-      <div class="search-box"><input type="text" id="agent-search" placeholder="Search agents..." /></div>
+      <div class="search-box"><input type="text" id="agent-search" aria-label="Search agents by name" placeholder="Search agents..." /></div>
 """
 
 TEMPLATE_BOTTOM = """
